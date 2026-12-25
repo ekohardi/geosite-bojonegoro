@@ -116,13 +116,18 @@ export default function BukuTamuPage() {
         throw new Error('Koneksi basis data Supabase belum terkonfigurasi. Pastikan variabel lingkungan sudah diatur.')
       }
 
+      const homeAddress = String(form.get('home_address') ?? '').trim()
+      if (!homeAddress) {
+        throw new Error('Alamat domisili / kota asal wajib diisi.')
+      }
+
       const payload = {
         name: String(form.get('name') ?? '').trim(),
         institution: String(form.get('institution') ?? '').trim(),
         phone: String(form.get('phone') ?? '').trim() || null,
         visit_date: String(form.get('visit_date') ?? ''),
         purpose: String(form.get('purpose') ?? '').trim(),
-        home_address: String(form.get('home_address') ?? '').trim() || null,
+        home_address: homeAddress,
         information_source: sources.join(', ') || null,
         feedback: String(form.get('feedback') ?? '').trim() || null,
         message: String(form.get('message') ?? '').trim() || null,
@@ -424,7 +429,7 @@ export default function BukuTamuPage() {
                 {/* Alamat Domisili */}
                 <div className="form-input-group full-width">
                   <label htmlFor="guest-address" className="field-label">
-                    Alamat Domisili / Kota Asal <span className="optional-tag">(Opsional)</span>
+                    Alamat Domisili / Kota Asal <span className="required-star">*</span>
                   </label>
                   <div className="input-with-icon">
                     <span className="input-leading-icon" aria-hidden="true">
@@ -434,7 +439,10 @@ export default function BukuTamuPage() {
                       id="guest-address"
                       name="home_address"
                       type="text"
+                      required
+                      minLength={2}
                       maxLength={240}
+                      autoComplete="street-address"
                       placeholder="Contoh: Dander, Kab. Bojonegoro / Surabaya"
                       className="styled-input"
                     />
